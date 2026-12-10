@@ -1,7 +1,11 @@
 # dictionaries-ui – frontend modułu Słowników
 
 React + Vite + Module Federation: aplikacja samodzielna i mikro-frontend. Backend (REST + GraphQL) i dokumentacja
-architektury (`docs/ARCHITECTURE.md`) są w osobnym repozytorium `app-dictionaries-backend`. Wymagany Node.js 22+.
+architektury (`docs/ARCHITECTURE.md`) są w osobnym repozytorium `app-dictionaries-backend`. Wymagany Node.js 20.14 lub nowszy (wersja w `.nvmrc`).
+Narzędzia są przypięte do wersji, które działają na Node 20.14: Vite 6, Vitest 4.1, jsdom 26, MSW 2.13
+i `@module-federation/vite` 1.16.4. Pole `overrides` w `package.json` wymusza `undici` 6.x (zgodność z Node 20.14)
+oraz `ws` i `adm-zip` z poprawkami bezpieczeństwa. Przed podniesieniem tych pakietów sprawdź ich pole `engines`,
+bo nowsze wersje wymagają Node 20.19+ lub 22+.
 
 ## Uruchomienie
 

@@ -27,7 +27,16 @@ export class FakeBackend {
   /** Odpowiedź `previewImportSource`. */
   importPreview: ImportPreviewResult = { rows: [], rowCount: 0, error: null };
   /** Zarejestrowane konfiguracje importu. */
-  importSources: Array<{ id: string; dictionaryId: string; providerType: string; cronExpression: string; isEnabled: boolean }> = [];
+  importSources: Array<{
+    id: string;
+    dictionaryId: string;
+    providerType: string;
+    configurationJson: string;
+    mappingJson: string;
+    cronExpression: string;
+    publishMode: string;
+    isEnabled: boolean;
+  }> = [];
   currentUser = 'alice';
   lastAuthHeader: string | null = null;
   /** Błąd dla następnego żądania; z `operation` – dopiero dla tej operacji (żądania w tle, np. historia, go nie przejmą). */
@@ -132,7 +141,10 @@ export class FakeBackend {
       return { dictionary: details };
     }
     if (query.includes('createDictionary(')) {
-      const d = this.add({ code: v.input.code, name: v.input.name, parentModuleId: v.input.parentModuleId }, { draft: [] });
+      const parentModuleId: string | null = v.input.parentModuleId ?? null;
+      const moduleId: string | null = v.input.moduleId ?? null;
+      const scopeKind = moduleId ? 'PROCESS' : parentModuleId ? 'APPLICATION' : 'GLOBAL';
+      const d = this.add({ code: v.input.code, name: v.input.name, parentModuleId, moduleId, scopeKind }, { draft: [] });
       const app: string | null = v.input.parentModuleId;
       let generatedApiToken = null;
       if (app) {
@@ -228,7 +240,10 @@ export class FakeBackend {
         id,
         dictionaryId: v.input.dictionaryId,
         providerType: v.input.providerType,
+        configurationJson: v.input.configurationJson,
+        mappingJson: v.input.mappingJson,
         cronExpression: v.input.cronExpression,
+        publishMode: v.input.publishMode,
         isEnabled: v.input.isEnabled,
       });
       return { configureImportSource: id };

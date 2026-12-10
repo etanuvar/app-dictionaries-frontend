@@ -18,7 +18,7 @@ createRoot(document.getElementById('root')!).render(
       onSigninCallback={() => window.history.replaceState({}, document.title, window.location.pathname)}
       automaticSilentRenew
     >
-      <App apiBaseUrl={config.apiBaseUrl} />
+      <App apiBaseUrl={config.apiBaseUrl} authConfigured={Boolean(config.authority && config.clientId)} />
     </AuthProvider>
   </StrictMode>,
 );

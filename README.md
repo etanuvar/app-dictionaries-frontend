@@ -23,6 +23,11 @@ VITE_OIDC_CLIENT_ID=dictionaries-ui
 
 Tylko trzy wartości – scope OIDC to `openid profile`, reszta ustawiona w kodzie.
 
+W trybie standalone nie ma ekranu logowania: bez sesji aplikacja od razu przekierowuje do serwera logowania.
+Gdy to się nie uda (brak `VITE_OIDC_AUTHORITY`, serwer niedostępny, powrót bez sesji), pokazuje tylko komunikat błędu
+i nie ponawia przekierowania samoczynnie – ponowna próba to odświeżenie strony. Serwer logowania musi mieć
+adres aplikacji (np. `http://localhost:5173`) jako dozwolony adres powrotu.
+
 ## Osadzenie jako mikro-frontend
 
 ```ts

@@ -1,0 +1,139 @@
+/* Style komponentów – korzystają wyłącznie z tokenów z tokens.css. */
+.dict-root {
+  font-family: var(--dict-font-family);
+  font-size: var(--dict-font-size-md);
+  color: var(--dict-color-text);
+  background: var(--dict-color-bg);
+  line-height: 1.45;
+}
+
+.dict-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--dict-space-4) var(--dict-space-6);
+  background: var(--dict-color-primary);
+  color: var(--dict-color-primary-contrast);
+}
+
+.dict-header h1 {
+  margin: 0;
+  font-size: var(--dict-font-size-xl);
+  font-weight: var(--dict-font-weight-bold);
+}
+
+.dict-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 2fr;
+  gap: var(--dict-space-4);
+  padding: var(--dict-space-4);
+}
+
+.dict-card {
+  background: var(--dict-color-surface);
+  border: 1px solid var(--dict-color-border);
+  border-radius: var(--dict-radius-md);
+  box-shadow: var(--dict-shadow-card);
+  padding: var(--dict-space-4);
+}
+
+.dict-card h2 {
+  margin: 0 0 var(--dict-space-3);
+  font-size: var(--dict-font-size-lg);
+  color: var(--dict-color-primary);
+}
+
+.dict-toolbar {
+  display: flex;
+  gap: var(--dict-space-2);
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: var(--dict-space-3);
+}
+
+.dict-btn {
+  border: 1px solid var(--dict-color-primary);
+  background: var(--dict-color-surface);
+  color: var(--dict-color-primary);
+  border-radius: var(--dict-radius-sm);
+  padding: var(--dict-space-2) var(--dict-space-4);
+  font: inherit;
+  font-weight: var(--dict-font-weight-bold);
+  cursor: pointer;
+}
+
+.dict-btn:hover { background: var(--dict-color-info-bg); }
+.dict-btn:focus-visible, .dict-input:focus-visible, .dict-list button:focus-visible { outline: none; box-shadow: var(--dict-focus-ring); }
+.dict-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.dict-btn--primary {
+  background: var(--dict-color-primary);
+  color: var(--dict-color-primary-contrast);
+}
+
+.dict-btn--primary:hover { background: var(--dict-color-primary-hover); }
+.dict-btn--danger { border-color: var(--dict-color-danger); color: var(--dict-color-danger); }
+
+.dict-input {
+  border: 1px solid var(--dict-color-border);
+  border-radius: var(--dict-radius-sm);
+  padding: var(--dict-space-2) var(--dict-space-3);
+  font: inherit;
+  min-width: 0;
+}
+
+.dict-field { display: flex; flex-direction: column; gap: var(--dict-space-1); font-size: var(--dict-font-size-sm); color: var(--dict-color-text-muted); }
+
+.dict-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--dict-space-3); align-items: end; }
+
+.dict-list { list-style: none; margin: 0; padding: 0; }
+.dict-list li + li { border-top: 1px solid var(--dict-color-border); }
+.dict-list button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: var(--dict-space-3);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--dict-space-2);
+}
+.dict-list button[aria-current='true'] { background: var(--dict-color-info-bg); border-left: 3px solid var(--dict-color-secondary); }
+
+.dict-table { width: 100%; border-collapse: collapse; }
+.dict-table th { text-align: left; font-size: var(--dict-font-size-sm); color: var(--dict-color-text-muted); border-bottom: 2px solid var(--dict-color-primary); padding: var(--dict-space-2); }
+.dict-table td { border-bottom: 1px solid var(--dict-color-border); padding: var(--dict-space-2); }
+
+.dict-badge { display: inline-block; padding: 0 var(--dict-space-2); border-radius: var(--dict-radius-sm); font-size: var(--dict-font-size-sm); background: var(--dict-color-info-bg); color: var(--dict-color-secondary); }
+.dict-badge--draft { background: #fff4e0; color: var(--dict-color-warning); }
+.dict-badge--muted { background: var(--dict-color-bg); color: var(--dict-color-text-muted); }
+
+.dict-alert { padding: var(--dict-space-3); border-radius: var(--dict-radius-sm); margin-bottom: var(--dict-space-3); }
+.dict-alert--error { background: #fbe7ea; color: var(--dict-color-danger); }
+.dict-alert--success { background: #e3f3ea; color: var(--dict-color-success); }
+
+.dict-muted { color: var(--dict-color-text-muted); font-size: var(--dict-font-size-sm); }
+
+@media (max-width: 800px) {
+  .dict-layout { grid-template-columns: 1fr; }
+}
+
+/* Panel dostępu: grupy checkboxów i jednorazowo pokazywany sekret tokenu */
+.dict-checks { grid-column: 1 / -1; border: 1px solid var(--dict-color-border); border-radius: var(--dict-radius-sm); padding: var(--dict-space-2) var(--dict-space-3); display: flex; flex-wrap: wrap; gap: var(--dict-space-3); }
+.dict-checks legend { color: var(--dict-color-text-muted); padding: 0 var(--dict-space-1); }
+.dict-secret { width: 100%; font-family: var(--dict-font-mono, monospace); margin: var(--dict-space-2) 0; }
+.dict-root h3 { font-size: var(--dict-font-size-md); margin: var(--dict-space-4) 0 var(--dict-space-2); color: var(--dict-color-primary); }
+
+/* Zakładki i kreator importu */
+.dict-tabs { display: flex; gap: var(--dict-space-2); margin-top: var(--dict-space-2); }
+.dict-tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: var(--dict-space-2) var(--dict-space-3); font: inherit; color: var(--dict-color-text-muted); cursor: pointer; }
+.dict-tab.is-active { color: var(--dict-color-primary); border-bottom-color: var(--dict-color-primary); }
+.dict-wizard__header { display: flex; flex-direction: column; gap: var(--dict-space-2); margin-bottom: var(--dict-space-3); }
+.dict-wizard__steps { display: flex; flex-wrap: wrap; gap: var(--dict-space-2); font-size: var(--dict-font-size-sm); color: var(--dict-color-text-muted); }
+.dict-wizard__step.is-active { color: var(--dict-color-primary); font-weight: 600; }
+.dict-fieldset { grid-column: 1 / -1; border: 1px solid var(--dict-color-border); border-radius: var(--dict-radius-sm); padding: var(--dict-space-2) var(--dict-space-3); display: grid; gap: var(--dict-space-2); }
+.dict-actions { display: flex; gap: var(--dict-space-2); flex-wrap: wrap; margin-top: var(--dict-space-2); }
+.dict-checkbox { display: flex; align-items: center; gap: var(--dict-space-2); }

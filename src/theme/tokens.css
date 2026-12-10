@@ -1,0 +1,51 @@
+/*
+ * Tokeny motywu – JEDYNE miejsce, w którym definiujemy kolory, typografię, odstępy i zaokrąglenia.
+ * Paleta: granat jako kolor wiodący, jasne szare tła, oszczędne akcenty.
+ *
+ * Nadpisywanie:
+ *  - globalnie: zmień wartości poniżej,
+ *  - w aplikacji-hoście MFE: ustaw zmienne na elemencie nadrzędnym (np. .host-app { --dict-color-primary: ... })
+ *    albo przekaż prop `theme` do <DictionaryManager /> (patrz src/theme/theme.ts).
+ * Wszystkie zmienne mają prefiks --dict-, żeby nie kolidowały ze stylami hosta.
+ */
+.dict-root {
+  /* Kolory marki */
+  --dict-color-primary: #003574;          /* granat – nagłówki, przyciski główne */
+  --dict-color-primary-hover: #002a5c;
+  --dict-color-primary-contrast: #ffffff;
+  --dict-color-secondary: #004c9a;        /* niebieski – linki, aktywne elementy */
+  --dict-color-accent: #d5a537;           /* złoty akcent – wyróżnienia, focus */
+
+  /* Neutralne */
+  --dict-color-bg: #f2f4f7;
+  --dict-color-surface: #ffffff;
+  --dict-color-border: #d9dee6;
+  --dict-color-text: #1b1f24;
+  --dict-color-text-muted: #5c6673;
+
+  /* Statusy */
+  --dict-color-success: #1d7a46;
+  --dict-color-warning: #b26a00;
+  --dict-color-danger: #c8102e;
+  --dict-color-info-bg: #e6eef8;
+
+  /* Typografia */
+  --dict-font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --dict-font-size-sm: 0.8125rem;
+  --dict-font-size-md: 0.9375rem;
+  --dict-font-size-lg: 1.125rem;
+  --dict-font-size-xl: 1.5rem;
+  --dict-font-weight-regular: 400;
+  --dict-font-weight-bold: 600;
+
+  /* Odstępy i kształty */
+  --dict-space-1: 4px;
+  --dict-space-2: 8px;
+  --dict-space-3: 12px;
+  --dict-space-4: 16px;
+  --dict-space-6: 24px;
+  --dict-radius-sm: 4px;
+  --dict-radius-md: 8px;
+  --dict-shadow-card: 0 1px 3px rgba(0, 30, 75, 0.12);
+  --dict-focus-ring: 0 0 0 3px rgba(213, 165, 55, 0.5);
+}

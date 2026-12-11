@@ -32,6 +32,48 @@ Gdy to się nie uda (brak `VITE_OIDC_AUTHORITY`, serwer niedostępny, powrót be
 i nie ponawia przekierowania samoczynnie – ponowna próba to odświeżenie strony. Serwer logowania musi mieć
 adres aplikacji (np. `http://localhost:5173`) jako dozwolony adres powrotu.
 
+## Wdrożenie w podkatalogu
+
+Build używa ścieżek względnych (`base: './'` w `vite.config.ts`), więc ten sam `dist/` działa bez przebudowy
+pod dowolnym adresem: `https://serwer/`, `https://serwer/dev/aplikacja/`, `https://serwer/prod/slowniki/`.
+`remoteEntry.js` ładuje swoje chunki i CSS względem własnego adresu, także gdy host MFE jest w innej domenie.
+
+- Skopiuj zawartość `dist/` do katalogu aplikacji, np. `/dev/aplikacja/`.
+- Aplikację otwieraj z ukośnikiem na końcu (`/dev/aplikacja/`). Bez niego przeglądarka szuka plików
+  piętro wyżej; IIS i nginx same przekierowują katalog na adres z ukośnikiem.
+- W serwerze logowania dopisz adres powrotu z podkatalogiem, np. `https://serwer/dev/aplikacja/`
+  (`redirect_uri` i `post_logout_redirect_uri` – aplikacja wylicza go sama z bieżącego adresu).
+- Przy hostowaniu MFE z innej domeny serwer plików musi zwracać nagłówek CORS (`Access-Control-Allow-Origin`)
+  dla `remoteEntry.js` i `assets/`.
+
+IIS (`web.config` w katalogu aplikacji – pliki `.mjs` i CORS dla hosta MFE):
+
+```xml
+<configuration>
+  <system.webServer>
+    <staticContent>
+      <remove fileExtension=".mjs" />
+      <mimeMap fileExtension=".mjs" mimeType="text/javascript" />
+    </staticContent>
+    <httpProtocol>
+      <customHeaders>
+        <add name="Access-Control-Allow-Origin" value="https://<adres-hosta-mfe>" />
+      </customHeaders>
+    </httpProtocol>
+  </system.webServer>
+</configuration>
+```
+
+nginx:
+
+```nginx
+location /dev/aplikacja/ {
+    alias /var/www/slowniki/;            # zawartość dist/
+    try_files $uri $uri/ /dev/aplikacja/index.html;
+    add_header Access-Control-Allow-Origin "https://<adres-hosta-mfe>";
+}
+```
+
 ## Osadzenie jako mikro-frontend
 
 ```ts

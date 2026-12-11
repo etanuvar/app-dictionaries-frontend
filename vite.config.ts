@@ -5,6 +5,9 @@ import { federation } from '@module-federation/vite';
 
 // Aplikacja działa samodzielnie (index.html) i jednocześnie wystawia komponenty jako mikro-frontend.
 export default defineConfig(({ mode }) => ({
+  // Ścieżki względne: ten sam build działa pod dowolnym podkatalogiem (/, /dev/aplikacja/ …),
+  // a remoteEntry.js ładuje chunki względem własnego adresu – także gdy host jest w innej domenie.
+  base: './',
   plugins: [
     react(),
     mode !== 'test' &&

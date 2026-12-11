@@ -19,3 +19,15 @@ export function readConfig(env: Record<string, string | undefined> = import.meta
     scope: DEFAULT_SCOPE,
   };
 }
+
+/**
+ * Adres aplikacji z podkatalogiem, bez query i hash – adres powrotu z serwera logowania.
+ * `base` to katalog bazowy Vite (`import.meta.env.BASE_URL`, w buildzie `./`) rozwijany względem bieżącej strony,
+ * np. https://serwer/dev/aplikacja/?code=… → https://serwer/dev/aplikacja/.
+ */
+export function appBaseUrl(location: string = window.location.href, base: string = import.meta.env.BASE_URL): string {
+  const url = new URL(base, location);
+  url.search = '';
+  url.hash = '';
+  return url.href;
+}
